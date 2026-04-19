@@ -10,6 +10,12 @@ export const AUTH_ENDPOINTS = {
 
 export const PATIENTS_ENDPOINTS = {
         UPDATE_PROFILE: `/patients`,
+        GET_ALL_DOCTORS: `/patients/get-doctors`,
+        GET_DOCTOR_BY_ID: (doctorId: string) => `/patients/get-doctors/${doctorId}`,
+        GET_DOCTOR_AVALIABLITY: (doctorId: string) => `/patients/get-avaliable/${doctorId}`,
+        BOOK_APPOINTMENT: `/patients/appointments`,
+        GET_APPOINTMENTS: `/patients/appointments/get-all`,
+
 } as const;
 
 export const DOCTORS_ENDPOINTS = {

@@ -77,6 +77,17 @@ export default function RootLayout() {
 
                 }}
               />
+              <Stack.Screen
+                name="patients/doctorsDetials/[id]"
+                options={{
+                  headerShown: true,
+                  headerStyle: {
+                    backgroundColor: Colors.primary,
+                  },
+                  title: 'Doctor Details',
+
+                }}
+              />
             </Stack>
           </ToastProvider>
           <StatusBar

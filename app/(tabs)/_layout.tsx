@@ -60,6 +60,18 @@ export default function TabsLayout() {
 
         {/* PATIENT only */}
         <Tabs.Screen
+          name="patientdoctors"
+          options={{
+            title: 'DOCTORS',
+            href: isPatient ? undefined : null,
+            tabBarIcon: ({ color, focused }) => (
+              <TabIcon focused={focused}>
+                <Ionicons name="medical" size={22} color={color} />
+              </TabIcon>
+            ),
+          }}
+        />
+        <Tabs.Screen
           name="appointments"
           options={{
             title: 'APPOINTMENTS',
@@ -71,6 +83,7 @@ export default function TabsLayout() {
             ),
           }}
         />
+
 
         {/* DOCTOR only */}
         <Tabs.Screen

@@ -12,7 +12,7 @@ import { Platform } from "react-native";
 
 const baseURL = Platform.OS === "web"
         ? "/api/v1"
-        : "https://apiscala.netlify.app/api/v1"
+        : "https://apandoctor.prashantmahato.com.np/api/v1"
 
 if (!baseURL) {
         throw new Error("Missing NEXT_PUBLIC_API_BASE_URL in environment variables");

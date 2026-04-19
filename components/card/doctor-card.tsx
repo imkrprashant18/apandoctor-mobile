@@ -1,5 +1,6 @@
 import { Colors, Fonts } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useUserStore } from "@/store/auth-store";
 import { Doctor } from "@/types/user";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -15,9 +16,15 @@ const DoctorCard = ({ doctor, onPress }: Props) => {
         const colorScheme = useColorScheme() ?? "light";
         const theme = Colors[colorScheme];
         const router = useRouter();
+        const user = useUserStore((state) => state.user)
 
         const handleCardPress = () => {
-                router.push(`/doctorsDetials/${doctor.id}`);
+                if (user?.role === "ADMIN") {
+                        router.push(`/doctorsDetials/${doctor.id}`);
+                }
+                else {
+                        router.push(`/patients/doctorsDetials/${doctor.id}`);
+                }
                 if (onPress) onPress();
         };
 
